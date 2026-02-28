@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAST Cyber-Assistant</title>
+    <!-- Pixel Font -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="scanlines"></div>
+    <div class="crt-overlay"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h1 class="logo">FAST Assist<br><span class="highlight">O.S.</span></h1>
+            <div class="user-stats">
+                <p>LVL: <span id="user-level" class="neon-text">1</span></p>
+                <p>XP: <span id="user-xp">0</span> / 100</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="xp-fill"></div>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="dashboard"> > DASHBOARD_</button>
+                <button class="nav-btn" data-target="entities"> > DIRECTORY_ (Courses/Soc)</button>
+                <button class="nav-btn" data-target="tasks"> > TERM_TASKS_</button>
+                <button class="nav-btn" data-target="study"> > FOCUS_MODE_</button>
+                <button class="nav-btn" data-target="neural-link"> > NEURAL_LINK_ (AI)</button>
+                <button class="nav-btn" data-target="settings"> > SETTINGS_</button>
+            </nav>
+            <div class="sys-status">
+                <p>STATUS: <span class="neon-text blink">ONLINE</span></p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <header class="view-header">
+                    <h2>SYSTEM_DASHBOARD</h2>
+                    <p class="motivation-quote" id="quote-display">"Survive the FAST lane. One deadline at a time."</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    <div class="panel alert-panel">
+                        <h3>CRITICAL_ALERTS</h3>
+                        <div id="urgent-tasks-list" class="pixel-list">
+                            <!-- JS injected urgent tasks -->
+                            <p class="sys-msg">NO_CRITICAL_DEADLINES_FOUND</p>
+                        </div>
+                    </div>
+                    <div class="panel stats-panel">
+                        <h3>PERFORMANCE_METRICS</h3>
+                        <p>STREAK: <span id="streak-counter" class="neon-text">0</span> DAYS</p>
+                        <p>TASKS CLEARED: <span id="total-tasks-cleared">0</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Entities View (Courses & Societies) -->
+            <section id="entities" class="view hidden">
+                <header class="view-header">
+                    <h2>ENTITY_DIRECTORY</h2>
+                </header>
+                <div class="panel form-panel">
+                    <h3>REGISTER_NEW_ENTITY</h3>
+                    <form id="entity-form" class="cyber-form">
+                        <div class="form-group">
+                            <label for="entity-name">ENTITY_NAME</label>
+                            <input type="text" id="entity-name" required placeholder="e.g. CS201 Data Structures"
+                                class="cyber-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="entity-type">CLASSIFICATION</label>
+                            <select id="entity-type" class="cyber-input">
+                                <option value="course">COURSE_MODULE</option>
+                                <option value="society">SOCIETY_ACTIVITY</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="entity-color">ASSIGN_COLOR_CODE</label>
+                            <input type="color" id="entity-color" value="#00fff5" class="cyber-color-picker">
+                        </div>
+                        <button type="submit" class="cyber-btn">[ INITIALIZE_ENTITY ]</button>
+                    </form>
+                </div>
+                <div class="panel list-panel">
+                    <h3>ACTIVE_ENTITIES</h3>
+                    <div id="entity-list" class="grid-list">
+                        <!-- JS injected entities -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks View -->
+            <section id="tasks" class="view hidden">
+                <header class="view-header">
+                    <h2>ACTIVE_TASKS</h2>
+                </header>
+                <div class="panel form-panel">
+                    <h3>NEW_DIRECTIVE</h3>
+                    <form id="task-form" class="cyber-form">
+                        <div class="form-group">
+                            <label for="task-title">DIRECTIVE_TITLE</label>
+                            <input type="text" id="task-title" required placeholder="e.g. Assignment 1 (Trees)"
+                                class="cyber-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-entity">LINKED_ENTITY</label>
+                            <select id="task-entity" required class="cyber-input">
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-date">DEADLINE</label>
+                            <input type="date" id="task-date" required class="cyber-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-urgency">THREAT_LEVEL (URGENCY)</label>
+                            <select id="task-urgency" class="cyber-input">
+                                <option value="normal">NORMAL (GREEN)</option>
+                                <option value="high">HIGH (YELLOW)</option>
+                                <option value="critical">CRITICAL (RED)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="cyber-btn">[ ADD_DIRECTIVE ]</button>
+                    </form>
+                </div>
+                <div class="panel list-panel">
+                    <h3>DIRECTIVE_LOG</h3>
+                    <div id="task-list" class="task-container">
+                        <!-- JS Injected Tasks -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Study Tools View -->
+            <section id="study" class="view hidden">
+                <header class="view-header">
+                    <h2>FOCUS_PROTOCOL</h2>
+                </header>
+                <div class="panel focus-panel">
+                    <h3>POMODORO_TIMER</h3>
+                    <div class="timer-display neon-text" id="time-display">25:00</div>
+                    <div class="timer-controls">
+                        <button class="cyber-btn" id="start-btn">[ START ]</button>
+                        <button class="cyber-btn" id="reset-btn">[ RESET ]</button>
+                    </div>
+                </div>
+            </section>
+            <!-- Neural Link AI Companion -->
+            <section id="neural-link" class="view hidden">
+                <header class="view-header">
+                    <h2>NEURAL_LINK</h2>
+                    <p class="sys-msg">AI Protocol Engaged. Processing...</p>
+                </header>
+
+                <!-- Chat Window -->
+                <div class="panel chat-panel">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message ai-message">
+                            <span class="sender-tag">[SYS.AI]:</span> Welcome. I am evaluating your academic survival
+                            probability. How can I assist?
+                        </div>
+                        <!-- Messages Injected via JS -->
+                    </div>
+
+                    <!-- Input Area -->
+                    <form id="chat-form" class="chat-input-area">
+                        <textarea id="chat-input" class="cyber-text-area"
+                            placeholder="Type message, rant, or paste course syllabus..." required rows="2"></textarea>
+                        <button type="submit" class="cyber-btn" id="chat-send-btn">[ SEND_DATA ]</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Settings / API Config -->
+            <section id="settings" class="view hidden">
+                <header class="view-header">
+                    <h2>SYSTEM_CONFIGURATION</h2>
+                </header>
+
+                <div class="panel form-panel">
+                    <h3 class="neon-text">NEURAL_LINK_AUTHORIZATION</h3>
+                    <p class="sys-msg" style="margin-bottom: 15px;">Enter a Google Gemini API Key to activate the Neural
+                        Link. Keys are stored locally and never sent to a central server.</p>
+
+                    <form id="api-key-form" class="cyber-form">
+                        <div class="form-group">
+                            <label for="gemini-key">GEMINI_API_KEY:</label>
+                            <input type="password" id="gemini-key" class="cyber-input" placeholder="AIzaSy...">
+                        </div>
+                        <button type="submit" class="cyber-btn">[ SAVE_CONFIG ]</button>
+                    </form>
+                    <div id="api-status" style="margin-top: 10px; font-size: 0.9rem;"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- AI Module (Loaded via CDN) -->
+    <script type="importmap">
+        {
+          "imports": {
+            "@google/genai": "https://esm.run/@google/genai"
+          }
+        }
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
